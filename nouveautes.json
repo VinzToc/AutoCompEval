@@ -1,0 +1,13 @@
+[
+ {
+  "v": "1.0.0",
+  "date": "2026-12-08",
+  "titre": "Bienvenue dans AutoCompEval",
+  "items": [
+   "Récupère les grilles de compétences de ton professeur : scanne son QR code (onglet « 🧩 Grilles »), ou ouvre le lien ou le fichier qu'il t'envoie.",
+   "🙋 Auto-évalue-toi, ou 👀 observe un camarade en écrivant son nom : touche la case du niveau atteint pour chaque compétence.",
+   "À la fin, montre le QR code à ton professeur : il le scanne avec CompEval.",
+   "Tu peux aussi créer tes propres grilles, avec des images dans les cases."
+  ]
+ }
+]

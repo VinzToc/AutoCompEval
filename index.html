@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AutoCompEval – S'auto-évaluer et observer par compétences</title>
+<meta name="description" content="Auto-évaluation et observation entre élèves avec les grilles de compétences du professeur (CompEval) · MesAppsEPS Élève">
+<meta name="theme-color" content="#012953">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-512.png">
+<style>
+:root{--bg:#012042;--tx:#f2f7ff;--mut:rgba(226,238,255,.68);--glass:rgba(255,255,255,.075);--bd:rgba(147,214,255,.22);--c1:#fc8e01;--c2:#1e88e5;--c3:#f5bd22;--cy:#67d8fd;--blue:#025198;--navy:#012953;--g1:rgba(252,142,1,.22);--g2:rgba(103,216,253,.20);--ok:#7ee08a;--ko:#ff8f8f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);min-height:100vh;background:linear-gradient(165deg,#025198 0%,#012953 42%,#012042 100%) fixed var(--bg);padding-bottom:60px;line-height:1.45}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 100% 0%,var(--g1),transparent 45%),radial-gradient(ellipse at 0% 100%,var(--g2),transparent 50%)}
+header{display:flex;align-items:center;gap:14px;padding:18px 16px 10px;max-width:1200px;margin:auto}
+header img{width:64px;height:64px;flex:none;border-radius:22%;box-shadow:0 0 24px rgba(103,216,253,.45),0 0 0 2px rgba(255,255,255,.25)}
+header{position:relative}header::after{content:'';position:absolute;left:16px;right:16px;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--c1) 20%,var(--c3) 60%,transparent)}
+header .t{flex:1;min-width:0}
+h1{margin:0;font-size:1.9rem;font-weight:900;font-style:italic;letter-spacing:.01em;line-height:1.05;color:#fff;text-shadow:0 2px 0 #012042,0 4px 14px #0008}
+h1 span{color:var(--c1);background:linear-gradient(180deg,#ffd04a,var(--c1) 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #012042)}
+header p{margin:3px 0 0;font-size:.7rem;font-weight:600;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+main{max-width:1200px;margin:auto;padding:0 12px}
+.card{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 10px 30px #0006,inset 0 1px 0 #ffffff18}
+h2{margin:0 0 12px;font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c1)}
+h3{margin:0 0 6px;font-size:1rem}
+.btn{border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:800;font-size:.88rem;color:#fff;cursor:pointer;background:linear-gradient(135deg,#f5bd22,#fc8e01 55%,#f07000);box-shadow:0 6px 18px #fc8e0145,inset 0 1px 0 #ffffff55;text-shadow:0 1px 2px #0003;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:transform .12s,filter .15s;white-space:nowrap}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.4;cursor:default}
+.btn.b{background:linear-gradient(135deg,#29a6f0,#025198);box-shadow:0 6px 18px #02519866,inset 0 1px 0 #ffffff55}
+.btn.r{background:rgba(255,255,255,.1);border:1.5px solid var(--bd);box-shadow:none;text-shadow:none}
+.btn.d{background:rgba(255,80,80,.16);border:1.5px solid rgba(255,120,120,.4);box-shadow:none;text-shadow:none}
+.btn.sm{padding:6px 11px;font-size:.8rem;border-radius:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{flex:1}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.74rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+input,select,textarea{font:inherit;color:var(--tx);background:rgba(1,32,66,.55);border:1.5px solid var(--bd);border-radius:10px;padding:8px 10px;min-width:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cy)}
+select option{background:#012953}
+textarea{resize:vertical}
+input[type=color]{padding:0;width:38px;height:32px;border-radius:8px;cursor:pointer;flex:none}
+input[type=number]{width:78px}
+.tabs{display:flex;gap:6px;max-width:1200px;margin:0 auto 12px;padding:0 12px;position:sticky;top:0;z-index:5;padding-top:6px;padding-bottom:6px;background:rgba(1,41,83,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0 0 16px 16px}
+.tabs button{flex:1;border:1.5px solid var(--bd);background:var(--glass);color:var(--tx);font:inherit;font-weight:800;font-size:.9rem;padding:10px 6px;border-radius:12px;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,#1e88e5,#025198);border-color:var(--cy);box-shadow:0 0 14px rgba(103,216,253,.35)}
+.msg{font-size:.85rem;font-weight:700}.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+.mut{color:var(--mut);font-size:.85rem}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+/* Chips élèves */
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow:auto;padding:2px}
+.chip{border:1.5px solid var(--bd);background:rgba(255,255,255,.06);color:var(--tx);font:inherit;font-size:.82rem;padding:5px 10px;border-radius:999px;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
+.chip.on{border-color:var(--c1);background:rgba(252,142,1,.24)}
+.chip i{font-style:normal;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18);flex:none}
+.chip i.p{background:var(--c3)}.chip i.c{background:var(--ok)}.chip i.a{background:#9aa6c4}
+/* Grille d'évaluation */
+.ehead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ehead .who{flex:1;text-align:center;font-size:1.15rem}
+.ehead .who small{display:block;color:var(--mut);font-size:.8rem}
+table.g{border-collapse:separate;border-spacing:5px;width:100%;min-width:560px}
+table.g th,table.g td{vertical-align:middle}
+table.g thead th{font-size:.82rem;padding:8px 6px;border-radius:10px;background:var(--lc);color:var(--lt);text-align:center}
+table.g thead th small{display:block;font-weight:600;opacity:.85}
+table.g tbody th{text-align:left;font-size:.9rem;padding:8px 10px;background:#0b3a73;border-radius:10px;width:22%;min-width:140px;position:sticky;left:0;z-index:2;box-shadow:6px 0 10px -6px #0009}
+table.g tbody th small{display:block;color:var(--mut);font-weight:600}
+td.cl{background:var(--lt2);border:2px solid transparent;border-radius:10px;padding:10px 8px;font-size:.84rem;cursor:pointer;text-align:center;transition:transform .1s,background .15s;user-select:none;position:relative;min-height:54px}
+td.cl:hover{border-color:var(--lc)}
+td.cl:active{transform:scale(.97)}
+td.cl.on{background:var(--lc);color:var(--lt);border-color:#fff;font-weight:700;box-shadow:0 0 0 2px var(--lc),0 6px 16px #0007}
+td.cl.on::after{content:'✔';position:absolute;top:3px;right:6px;font-size:.8rem}
+td.cl .e{opacity:.55;font-style:italic}
+td.cl.on .e{opacity:.9}
+.dis td.cl{opacity:.35;pointer-events:none}
+.seg{display:inline-flex;border:1.5px solid var(--bd);border-radius:11px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--tx);font:inherit;font-size:.82rem;font-weight:700;padding:7px 12px;cursor:pointer}
+.seg button.on{background:linear-gradient(135deg,#1e88e5,#025198);box-shadow:inset 0 0 0 1.5px var(--cy)}
+.score{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;padding:12px;border-radius:14px;background:rgba(1,32,66,.55);border:1px solid var(--bd);margin:12px 0}
+.score .big{font-size:2rem;font-weight:900;color:var(--c3)}
+.score .big small{font-size:1rem;color:var(--mut)}
+/* Éditeur */
+table.ed{border-collapse:separate;border-spacing:5px;min-width:640px;width:100%}
+table.ed th,table.ed td{vertical-align:top;padding:6px;border-radius:10px}
+table.ed thead th{background:var(--lt2);border-top:6px solid var(--lc);min-width:150px}
+table.ed thead th.it{background:rgba(255,255,255,.06);border-top-color:transparent;min-width:170px;text-align:left}
+table.ed td{background:var(--lt2)}
+table.ed td.it{background:rgba(255,255,255,.06)}
+table.ed textarea{width:100%;min-height:62px;font-size:.84rem}
+table.ed input.nm{width:100%;font-weight:700}
+.hv{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:.78rem;color:var(--mut)}
+.hv input[type=number]{width:70px}
+.cp{display:flex;gap:4px;align-items:center;margin-top:4px;font-size:.75rem;color:var(--mut)}
+.cp input{width:64px;padding:4px 6px}
+.cnt{align-self:flex-start;display:inline-flex;align-items:center;border:1.5px solid var(--bd);border-radius:10px;overflow:hidden}
+.cnt button{border:0;background:rgba(255,255,255,.08);color:var(--tx);font:inherit;font-weight:900;width:34px;height:36px;cursor:pointer}
+.cnt span{min-width:34px;text-align:center;font-weight:800}
+/* Liste des grilles */
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.gc{border:1.5px solid var(--bd);border-radius:14px;padding:12px;background:rgba(255,255,255,.04)}
+.gc .bar{display:flex;height:8px;border-radius:5px;overflow:hidden;margin:8px 0}
+.gc .bar i{flex:1}
+.gc .row{gap:6px}
+/* Résultats */
+table.rs{border-collapse:collapse;width:100%;font-size:.84rem;min-width:520px}
+table.rs th,table.rs td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center}
+table.rs th:first-child,table.rs td:first-child{text-align:left}
+table.rs thead th{font-size:.74rem;color:var(--mut);font-weight:700;vertical-align:bottom}
+table.rs tbody tr:hover{background:rgba(255,255,255,.05)}
+table.rs button.nm{all:unset;cursor:pointer}
+table.rs button.nm:hover{text-decoration:underline}
+.lv{display:inline-block;min-width:26px;padding:2px 6px;border-radius:7px;font-weight:800;font-size:.78rem}
+.dist{display:flex;height:10px;border-radius:5px;overflow:hidden;min-width:60px;background:rgba(255,255,255,.08)}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:.8rem;margin-top:8px}
+.leg span{display:inline-flex;gap:5px;align-items:center}
+.leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.dates{display:flex;flex-wrap:wrap;gap:6px}
+.hint{font-size:.8rem;color:var(--mut);margin-top:6px}
+.ci{display:block;max-width:100%;max-height:96px;margin:0 auto 4px;border-radius:8px;object-fit:contain;pointer-events:none;background:#fff1}
+table.ed .ci{max-height:64px;margin:0}
+.imc{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:6px;flex-wrap:wrap}
+td.cl .mk{position:absolute;bottom:2px;left:5px;font-size:.85rem;line-height:1}
+.exl{border:1.5px dashed var(--bd);border-radius:14px;padding:10px 12px;margin:10px 0;background:rgba(103,216,253,.06)}
+.exl h4{margin:0 0 6px;font-size:.85rem;color:var(--cy)}
+.exl .it{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--bd)}
+.exl .it:first-of-type{border-top:0}
+dialog.dlg{border:1px solid var(--bd);border-radius:18px;background:#012953;color:var(--tx);padding:18px;max-width:min(640px,94vw);width:100%;box-shadow:0 20px 60px #000a}
+dialog.dlg::backdrop{background:rgba(1,20,45,.7);backdrop-filter:blur(3px)}
+dialog.dlg h3{margin:0 0 10px;font-size:1.1rem}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--bd);border-radius:12px;padding:10px;margin:6px 0;cursor:pointer;background:rgba(255,255,255,.04)}
+.opt:has(input:checked){border-color:var(--cy);background:rgba(103,216,253,.1)}
+.opt input{margin-top:4px}
+.opt small{display:block;color:var(--mut)}
+.chip.del{border-color:rgba(255,120,120,.45);color:#ffb3b3}
+footer{max-width:1200px;margin:10px auto;padding:0 16px;font-size:.74rem;color:var(--mut);text-align:center}
+@media (max-width:640px){h1{font-size:1.3rem}header img{width:48px;height:48px}.tabs button{font-size:.8rem}table.g tbody th{min-width:110px;font-size:.8rem}td.cl{font-size:.78rem;min-width:110px}}
+@media print{body{background:#fff;color:#000;padding:0}body::before,header .btn,.tabs,.noprint,footer{display:none!important}.card{box-shadow:none;border:1px solid #ccc;background:#fff;backdrop-filter:none}h1{-webkit-text-fill-color:#000}table.rs th,table.rs td{border-color:#ccc}.mut,table.rs thead th{color:#444}}
+
+.who-bar{max-width:1200px;margin:6px auto 0;padding:0 16px;font-size:.9rem;color:var(--tx)}
+.who-bar button{background:rgba(255,255,255,.12)!important;color:var(--tx)!important;border:1.5px solid var(--bd)!important;font-weight:700}
+.seg.big button{padding:10px 14px;font-size:.92rem}
+.qui{text-align:center;font-size:1.05rem;margin:0 0 12px;padding:10px;border-radius:12px;background:rgba(1,32,66,.55);border:1px solid var(--bd)}
+.big2{font-size:1.5rem;font-weight:900;color:var(--c3)}.big2 small{font-size:.85rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+ <img src="icons/icon-192.png" alt="">
+ <div class="t"><h1>AutoComp<span>Eval</span></h1><p>S'auto-évaluer et observer · MesAppsEPS Élève</p></div>
+</header>
+<div class="who-bar" id="moi"></div>
+
+<nav class="tabs">
+ <button data-t="eval" class="on">✅ Évaluer</button>
+ <button data-t="grilles">🧩 Grilles</button>
+ <button data-t="hist">📜 Historique</button>
+</nav>
+
+<main>
+ <section id="t-eval"><div class="card" id="eTop"></div><div class="card" id="ePanel"></div></section>
+ <section id="t-grilles" hidden><div class="card" id="gList"></div><div class="card" id="gEdit" hidden></div></section>
+ <section id="t-hist" hidden><div class="card" id="hBody"></div></section>
+</main>
+<footer>AutoCompEval · tes saisies restent sur cet appareil ; elles ne partent chez ton professeur que par le QR code que tu lui montres · <span id="ver"></span></footer>
+
+<script src="version.js"></script>
+<script src="eps-core.js"></script>
+<script src="eleve-core.js"></script>
+<script src="biblio-partage.js"></script>
+<script>
+'use strict';
+/* ═════════ AutoCompEval — version élève de CompEval (MesAppsEPS Élève) ═════════
+   • Grilles : modèles du professeur (QR code, fichier .json ou lien partagés depuis CompEval) ou grilles créées par l'élève.
+   • Évaluer : « 🙋 Je m'auto-évalue » (élève identifié par le portail élève, eleve-core.js) ou « 👀 J'observe un camarade » (nom saisi).
+   • Fin d'observation : QR code à faire scanner par le professeur dans CompEval (bouton « 📷 QR élève »).
+     Trame QRX (biblio-qr.js) : {app:'autocompeval', type:'resultats', v:1, grilles:[définitions sans images], res:[{gi,date,mode,cible,obs,c,com}]}.
+   • Chaque saisie est aussi enregistrée dans les données de l'élève (ELEVE.enregistrer → feuille « autocompeval » de son fichier .xlsx). */
+const APP='autocompeval',KEY='autocompeval_v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:0};
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('fr-FR',{maximumFractionDigits:2});
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const frD=i=>i?i.split('-').reverse().join('/'):'';
+const uid=()=>'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const hexOk=h=>/^#[0-9a-f]{6}$/i.test(h)?h:'#888888';
+const txtOn=h=>{h=hexOk(h);const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return(.299*r+.587*g+.114*b)/255>.62?'#111':'#fff'};
+const lvVars=n=>`--lc:${hexOk(n.couleur)};--lt:${txtOn(n.couleur)};--lt2:${hexOk(n.couleur)}2e`;
+const nrm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const imgOk=u=>typeof u==='string'&&/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(u)?u:'';
+async function imgReduire(file,max=240){const b=await createImageBitmap(file),k=Math.min(1,max/Math.max(b.width,b.height)),cv=document.createElement('canvas');
+ cv.width=Math.max(1,Math.round(b.width*k));cv.height=Math.max(1,Math.round(b.height*k));const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(b,0,0,cv.width,cv.height);
+ let u=cv.toDataURL('image/webp',.7);if(!u.startsWith('data:image/webp'))u=cv.toDataURL('image/jpeg',.72);return u}
+const toast=t=>BIBP.toast(t);
+
+/* ───── Modèle de grille (identique à CompEval) ───── */
+const LV=[['Maîtrise insuffisante','#e8262b',0,0],['Maîtrise fragile','#ffa000',33,2],['Maîtrise satisfaisante','#76c442',67,3.5],['Très bonne maîtrise','#108a2c',100,5]];
+function newGrid(nbI=3,nbN=4){const niv=LV.slice(0,nbN).map(([nom,couleur,pct,pts])=>({nom,couleur,pct,pts}));
+ return{id:uid(),src:'eleve',nom:'Ma grille',activite:'',mode:'pct',sur:20,arrondi:.5,niveaux:niv,
+  items:Array.from({length:nbI},(_,i)=>({nom:'Compétence '+(i+1),pts:5,ind:niv.map(()=>''),p:niv.map(n=>n.pts),img:niv.map(()=>'')}))}}
+function sanitize(g){if(!g||!Array.isArray(g.niveaux)||!Array.isArray(g.items)||!g.niveaux.length||!g.items.length)throw new Error('format');
+ const n=g.niveaux.map(x=>({nom:String(x.nom||'Niveau'),couleur:hexOk(x.couleur),pct:num(x.pct),pts:num(x.pts)}));
+ return{id:uid(),ref:g.ref?String(g.ref):'',src:g.ref?'prof':'eleve',nom:String(g.nom||'Grille'),activite:String(g.activite||''),mode:g.mode==='pts'?'pts':'pct',sur:num(g.sur),arrondi:num(g.arrondi),niveaux:n,
+  items:g.items.map(it=>({nom:String(it.nom||'Compétence'),pts:num(it.pts),ind:n.map((_,j)=>String((it.ind||[])[j]||'')),p:n.map((x,j)=>num((it.p||[])[j]??x.pts)),img:n.map((_,j)=>imgOk((it.img||[])[j]))}))}}
+const maxItem=(g,it)=>g.mode==='pct'?num(it.pts):Math.max(0,...(it.p||[]).slice(0,g.niveaux.length).map(num));
+const itemPts=(g,it,j)=>g.mode==='pct'?num(it.pts)*num(g.niveaux[j].pct)/100:num((it.p||[])[j]);
+const valid=(g,j)=>j!=null&&j>=0&&j<g.niveaux.length;
+const maxTot=g=>g.items.reduce((s,it)=>s+maxItem(g,it),0);
+function score(g,c){c=c||[];let s=0,n=0;const m=maxTot(g);g.items.forEach((it,i)=>{if(valid(g,c[i])){s+=itemPts(g,it,c[i]);n++}});
+ const sur=num(g.sur)>0?num(g.sur):m;let note=m?s/m*sur:0;const a=num(g.arrondi);if(a>0)note=Math.round(note/a+1e-9)*a;return{s,m,n,tot:g.items.length,note,sur,pct:m?Math.round(100*s/m):0}}
+/* Définition transmise au professeur : sans images ni indicateurs (QR code plus court) */
+const defOf=g=>({ref:g.ref||'',nom:g.nom,activite:g.activite||'',mode:g.mode,sur:g.sur,arrondi:g.arrondi,niveaux:g.niveaux.map(n=>({nom:n.nom,couleur:n.couleur,pct:n.pct,pts:n.pts})),items:g.items.map(it=>({nom:it.nom,pts:it.pts,p:it.p}))});
+
+/* ───── État (cet appareil) ───── */
+function exemple(){const g=newGrid(3,4);g.nom='Exemple · Mon échauffement';g.activite='Échauffement';
+ [['Je mobilise toutes les articulations',['J\'oublie des parties du corps','Je mobilise quelques articulations','Je mobilise la plupart des articulations','Je mobilise tout le corps, dans l\'ordre']],
+  ['J\'augmente progressivement l\'intensité',['Je reste au même rythme','J\'accélère trop vite','J\'augmente presque régulièrement','J\'augmente régulièrement jusqu\'à l\'effort']],
+  ['Je respecte les consignes de sécurité',['Je ne respecte pas l\'espace','Je respecte parfois','Je respecte le plus souvent','Je respecte toujours et je fais respecter']]]
+ .forEach(([nom,ind],i)=>{g.items[i].nom=nom;g.items[i].ind=ind});return g}
+let S=load(),ME=null;
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.grids))return Object.assign({hist:[],cur:{},br:{}},s)}catch(e){}return{grids:[exemple()],hist:[],cur:{mode:'auto'},br:{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));save.w=0;return true}catch(e){if(!save.w){save.w=1;alert("⚠ La mémoire de cet appareil est pleine : ta dernière modification n'a pas été enregistrée. Retire des images ou supprime des grilles.")}return false}}
+const G=id=>S.grids.find(g=>g.id===id);
+const curG=()=>G(S.cur.gid)||S.grids[0];
+const nomP=p=>p?`${p.prenom||''} ${String(p.nom||'').toUpperCase()}`.trim():'';
+const moiP=()=>ME?{nom:ME.nom,prenom:ME.prenom,classe:ME.classe||''}:null;
+const mesSaisies=()=>S.hist.filter(h=>!h.auteur||!ME||h.auteur===ME.id);
+
+/* ───── Onglets ───── */
+let tab='eval';
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ ['eval','grilles','hist'].forEach(t=>$('#t-'+t).hidden=t!==tab);renderAll()});
+function renderAll(){if(tab==='eval')renderEval();else if(tab==='grilles')renderList();else renderHist()}
+
+/* ───── ÉVALUER ───── */
+function brouillon(g){const b=S.br||{};if(b.gid!==g.id)S.br={gid:g.id,c:[],com:''};return S.br}
+function renderEval(){const g=curG(),T=$('#eTop'),P=$('#ePanel');
+ if(!g){T.innerHTML='<h2>Évaluer</h2><p class="mut">Aucune grille. Va dans l\'onglet « 🧩 Grilles » pour scanner le QR code de ton professeur ou créer ta grille.</p>';P.innerHTML='';return}
+ const mode=S.cur.mode==='obs'?'obs':'auto',cb=S.cur.cible||{},date=S.cur.date||today();
+ T.innerHTML=`<div class="row">
+  <label class="f" style="flex:2;min-width:200px">Grille<select id="eGrid">${S.grids.map(x=>`<option value="${esc(x.id)}" ${x.id===g.id?'selected':''}>${esc(x.nom)}${x.activite?' · '+esc(x.activite):''}</option>`).join('')}</select></label>
+  <label class="f" style="min-width:150px">Date<input type="date" id="eDate" value="${date}"></label></div>
+ <div class="row" style="margin-top:12px;justify-content:center"><div class="seg big" id="eMode"><button data-m="auto" class="${mode==='auto'?'on':''}">🙋 Je m'auto-évalue</button><button data-m="obs" class="${mode==='obs'?'on':''}">👀 J'observe un camarade</button></div></div>
+ ${mode==='obs'?`<div class="row" style="margin-top:12px">
+  <label class="f" style="flex:1;min-width:130px">Prénom du camarade<input id="cPre" value="${esc(cb.prenom||'')}" autocomplete="off"></label>
+  <label class="f" style="flex:1;min-width:130px">Nom du camarade<input id="cNom" value="${esc(cb.nom||'')}" autocomplete="off"></label>
+  <label class="f" style="width:120px">Classe<input id="cCl" value="${esc(cb.classe??(ME&&ME.classe)??'')}" autocomplete="off"></label></div>`
+ :ME?'':`<p class="msg ko" style="margin-top:10px">Pour t'auto-évaluer, identifie-toi (bouton « S'identifier » en haut de page).</p>`}`;
+ $('#eGrid').onchange=e=>{S.cur.gid=e.target.value;save();renderEval()};
+ $('#eDate').onchange=e=>{S.cur.date=e.target.value||today();save()};
+ T.querySelectorAll('#eMode button').forEach(b=>b.onclick=()=>{S.cur.mode=b.dataset.m;save();renderEval()});
+ if(mode==='obs'){const up=()=>{S.cur.cible={prenom:$('#cPre').value.trim(),nom:$('#cNom').value.trim(),classe:$('#cCl').value.trim()};save();majQui()};['#cPre','#cNom','#cCl'].forEach(s=>$(s).oninput=up)}
+ const br=brouillon(g),r=score(g,br.c),mx=maxTot(g);
+ P.innerHTML=`<div class="qui" id="qui"></div>
+ <div class="tw"><table class="g"><thead><tr><th style="background:transparent"></th>${g.niveaux.map(n=>`<th style="${lvVars(n)}">${esc(n.nom)}</th>`).join('')}</tr></thead>
+ <tbody>${g.items.map((it,i)=>`<tr><th>${esc(it.nom)}</th>${g.niveaux.map((n,j)=>{const t=(it.ind||[])[j],im=imgOk((it.img||[])[j]);
+  return`<td class="cl ${br.c[i]===j?'on':''}" style="${lvVars(n)}" data-i="${i}" data-j="${j}">${im?`<img class="ci" src="${im}" alt="">`:''}${t?esc(t):im?'':`<span class="e">${esc(n.nom)}</span>`}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="score"><div class="big">${r.n?fmt(r.note):'–'} <small>/ ${fmt(r.sur)}</small></div><div>${r.pct} %<br><span class="mut">${r.n}/${r.tot} compétence(s) choisie(s)</span></div></div>
+ <label class="f">${mode==='auto'?'Mon commentaire':'Conseil pour mon camarade'} (facultatif)<textarea id="com" rows="2" placeholder="${mode==='auto'?'Ce que je dois améliorer…':'Ce qu\'il ou elle peut améliorer…'}">${esc(br.com||'')}</textarea></label>
+ <div class="row" style="margin-top:12px"><button class="btn b" id="fin">✅ Terminer et afficher le QR code</button><button class="btn d sm" id="raz">Effacer</button><span class="msg" id="eMsg"></span></div>
+ <p class="hint">Touche la case qui correspond à ce que ${mode==='auto'?'tu as réussi':'ton camarade a réussi'} pour chaque compétence (touche-la à nouveau pour l'annuler). À la fin, montre le QR code à ton professeur.</p>`;
+ majQui();
+ P.querySelectorAll('td.cl').forEach(td=>td.onclick=()=>{const i=+td.dataset.i,j=+td.dataset.j;br.c[i]=br.c[i]===j?null:j;save();renderEval()});
+ $('#com').oninput=e=>{br.com=e.target.value;save()};
+ $('#raz').onclick=()=>{if(!br.c.some(x=>x!=null)&&!br.com)return;if(confirm('Effacer cette saisie ?')){S.br={gid:g.id,c:[],com:''};save();renderEval()}};
+ $('#fin').onclick=terminer}
+function majQui(){const q=$('#qui');if(!q)return;const c=S.cur.cible||{};
+ q.innerHTML=S.cur.mode==='obs'?`👀 J'observe <b>${esc(nomP(c)||'…')}</b>${c.classe?' · '+esc(c.classe):''}${ME?` <span class="mut">· observateur : ${esc(nomP(ME))}</span>`:''}`
+  :ME?`🙋 Auto-évaluation de <b>${esc(nomP(ME))}</b>${ME.classe?' · '+esc(ME.classe):''}`:'🙋 Auto-évaluation <span class="mut">(identifie-toi d\'abord)</span>'}
+function ikey(it,i){return`${i+1}. ${(it.nom||'Compétence').trim()}`}
+function ligne(h){const g=h.g,r=score(g,h.c),o={Date:h.date,'Évaluation':g.nom};if(g.activite)o['Activité']=g.activite;
+ o.Type=h.mode==='auto'?'Auto-évaluation':'Observation';o['Élève évalué']=nomP(h.cible)+(h.cible.classe?' ('+h.cible.classe+')':'');
+ if(h.mode==='obs'&&h.obs)o.Observateur=nomP(h.obs);
+ g.items.forEach((it,i)=>{const j=h.c[i];if(valid(g,j))o[ikey(it,i)]=g.niveaux[j].nom});
+ if(r.n){o.Note=Math.round(r.note*100)/100;o.Sur=r.sur;o['Réussite']=r.pct+' %'}if(h.com)o.Commentaire=h.com;return o}
+async function terminer(){const g=curG(),br=brouillon(g),m=$('#eMsg'),err=t=>{m.className='msg ko';m.textContent=t};
+ const mode=S.cur.mode==='obs'?'obs':'auto';
+ if(!br.c.some(x=>valid(g,x)))return err('Choisis au moins un niveau dans la grille.');
+ if(mode==='auto'&&!ME){ELEVE.changer();ME=await ELEVE.demander();if(!ME)return err("Identifie-toi pour t'auto-évaluer.")}
+ const cible=mode==='auto'?moiP():{nom:(S.cur.cible||{}).nom||'',prenom:(S.cur.cible||{}).prenom||'',classe:(S.cur.cible||{}).classe||''};
+ if(!cible.nom||!cible.prenom)return err('Écris le prénom et le nom du camarade observé.');
+ const h={id:uid(),auteur:ME?ME.id:'',gid:g.id,g:defOf(g),date:S.cur.date||today(),mode,cible,obs:mode==='obs'?moiP():null,c:g.items.map((_,i)=>valid(g,br.c[i])?br.c[i]:null),com:(br.com||'').trim(),at:Date.now()};
+ S.hist.unshift(h);S.br={gid:g.id,c:[],com:''};if(mode==='obs')S.cur.cible={classe:cible.classe};
+ if(!save())return;
+ try{if(ME)await ELEVE.enregistrer(APP,ligne(h))}catch(e){}
+ renderEval();montrerQR([h])}
+/* QR code pour le professeur (une ou plusieurs saisies) */
+async function montrerQR(L){const defs=[],idx=new Map();
+ /* grille du professeur : sa référence suffit (CompEval la connaît) → QR code plus petit, plus facile à lire */
+ const res=L.map(h=>{const q=h.g.ref?{ref:h.g.ref,nom:h.g.nom,ni:h.g.items.length,nn:h.g.niveaux.length}:h.g,k=JSON.stringify(q);if(!idx.has(k)){idx.set(k,defs.length);defs.push(q)}
+  return{gi:idx.get(k),date:h.date,mode:h.mode,cible:h.cible,obs:h.obs||null,c:h.c,com:h.com||''}});
+ try{await BIBP.qrLib();QRX.afficher({app:'autocompeval',type:'resultats',v:1,grilles:defs,res},
+  {titre:L.length>1?`QR code pour ton professeur · ${L.length} saisies`:'QR code pour ton professeur',aide:'Ton professeur le scanne avec CompEval (bouton « 📷 QR élève »). Tu peux le réafficher depuis l\'onglet « 📜 Historique ».'})}
+ catch(e){toast(e.message||'QR code indisponible')}}
+
+/* ───── GRILLES ───── */
+let draft=null,draftNew=false;
+function renderList(){const H=$('#gList');
+ H.innerHTML=`<h2>Mes grilles</h2>
+ <div class="row" style="margin-bottom:12px">
+  <button class="btn b" id="gScan">📷 Scanner le QR code du professeur</button>
+  <label class="btn r">📂 Ouvrir un fichier (.json)<input type="file" accept=".json,application/json" hidden id="gImp"></label>
+  <button class="btn" id="gNew">➕ Créer ma grille</button><span class="msg" id="gMsg"></span></div>
+ <p class="hint" style="margin-top:0">Ton professeur partage ses grilles depuis CompEval (bouton « 📤 Partager ») : scanne son QR code, ouvre le lien ou le fichier qu'il t'envoie.</p>
+ <div class="gl">${S.grids.map(g=>{const n=S.hist.filter(h=>h.gid===g.id).length,im=g.items.some(it=>(it.img||[]).some(Boolean));
+  return`<div class="gc"><h3>${esc(g.nom)}</h3><div class="mut">${g.activite?esc(g.activite)+' · ':''}${g.items.length} compétence(s) × ${g.niveaux.length} niveau(x)${im?' · 🖼':''}<br>${g.src==='prof'?'👩‍🏫 Grille du professeur':'✏️ Ma grille'} · ${n} saisie(s)</div>
+  <div class="bar">${g.niveaux.map(x=>`<i style="background:${hexOk(x.couleur)}" title="${esc(x.nom)}"></i>`).join('')}</div>
+  <div class="row"><button class="btn b sm" data-a="eval" data-id="${g.id}">✅ Évaluer</button>${g.src==='prof'?'':`<button class="btn r sm" data-a="edit" data-id="${g.id}">✏️ Modifier</button>`}<button class="btn r sm" data-a="dup" data-id="${g.id}" title="Créer ma propre grille à partir de celle-ci">⧉ Dupliquer</button><button class="btn r sm" data-a="qr" data-id="${g.id}" title="Montrer cette grille à un camarade (QR code)">▦ Partager</button><button class="btn d sm" data-a="del" data-id="${g.id}">🗑</button></div></div>`}).join('')||'<p class="mut">Aucune grille.</p>'}</div>`;
+ $('#gScan').onclick=()=>BIBP.scanner(importModele);
+ $('#gNew').onclick=()=>openEditor(newGrid(),true);
+ $('#gImp').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;try{importModele(JSON.parse(await f.text()))}catch(e){msgG('✖ Fichier de grille illisible',false)}};
+ H.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const g=G(b.dataset.id);if(!g)return;const a=b.dataset.a;
+  if(a==='eval'){S.cur.gid=g.id;save();$('.tabs [data-t=eval]').click()}
+  else if(a==='edit')openEditor(clone(g),false);
+  else if(a==='dup'){const c=clone(g);c.id=uid();c.src='eleve';c.ref='';c.nom=g.nom+' (ma version)';S.grids.push(c);save();renderList()}
+  else if(a==='qr'){try{await BIBP.qrLib();QRX.afficher({app:'CompEval',type:'modele',v:1,nom:g.nom,grille:Object.assign(clone(g),{id:undefined,src:undefined})},{titre:'Grille · '+g.nom,aide:'À scanner avec AutoCompEval (onglet « 🧩 Grilles »).'})}catch(e){toast(e.message)}}
+  else if(a==='del'){if(!confirm(`Supprimer la grille « ${g.nom} » ?\n(Ton historique est conservé.)`))return;S.grids=S.grids.filter(x=>x!==g);if(S.cur.gid===g.id)S.cur.gid='';save();$('#gEdit').hidden=true;renderList()}})}
+function msgG(t,ok){const m=$('#gMsg');if(m){m.className='msg '+(ok?'ok':'ko');m.textContent=t}else toast(t)}
+/* Modèle reçu (QR code, fichier, lien) : une grille du professeur déjà présente (même référence) est mise à jour */
+function importModele(o){if(o&&o.app==='autocompeval'&&o.type==='resultats')return toast("Ce QR code contient des résultats d'élève : c'est ton professeur qui le scanne avec CompEval.");
+ let arr;try{arr=(Array.isArray(o)?o:[o.grille||o]).map(sanitize)}catch(e){return msgG('✖ Ce QR code ou ce fichier ne contient pas de grille CompEval',false)}
+ let n=0,maj=0;for(const g of arr){const old=g.ref&&S.grids.find(x=>x.ref===g.ref);
+  if(old){g.id=old.id;S.grids[S.grids.indexOf(old)]=g;maj++}else{while(S.grids.some(x=>x.nom===g.nom))g.nom+=' (2)';S.grids.push(g);n++}S.cur.gid=g.id}
+ if(!save())return;if(tab!=='grilles')$('.tabs [data-t=grilles]').click();else renderList();
+ msgG(`✔ ${n?n+' grille(s) ajoutée(s)':''}${n&&maj?' · ':''}${maj?maj+' grille(s) mise(s) à jour':''}`,true)}
+BIBP.depuisLien(importModele);
+
+/* Éditeur (grilles créées par l'élève) — même fonctionnement que dans CompEval, images comprises */
+const PAL=['#e8262b','#ffa000','#f5bd22','#76c442','#108a2c','#1e88e5','#67d8fd','#8e24aa'];
+function resize(g,nI,nN){nI=Math.max(1,Math.min(20,nI));nN=Math.max(2,Math.min(6,nN));
+ while(g.niveaux.length<nN){const j=g.niveaux.length;g.niveaux.push({nom:'Niveau '+(j+1),couleur:PAL[j%PAL.length],pct:100,pts:num((g.niveaux[j-1]||{}).pts)+1})}
+ g.niveaux.length=nN;while(g.items.length<nI)g.items.push({nom:'Compétence '+(g.items.length+1),pts:num((g.items[g.items.length-1]||{}).pts)||5,ind:[],p:[],img:[]});g.items.length=nI;
+ g.items.forEach(it=>{it.ind=g.niveaux.map((_,j)=>(it.ind||[])[j]||'');it.p=g.niveaux.map((n,j)=>(it.p||[])[j]??n.pts);it.img=g.niveaux.map((_,j)=>imgOk((it.img||[])[j]))})}
+function openEditor(g,isNew){draft=g;draftNew=isNew;$('#gEdit').hidden=false;renderEditor();$('#gEdit').scrollIntoView({behavior:'smooth'})}
+function renderEditor(){const g=draft,H=$('#gEdit');resize(g,g.items.length,g.niveaux.length);const pct=g.mode==='pct',mx=maxTot(g);
+ H.innerHTML=`<h2>${draftNew?'Créer ma grille':'Modifier ma grille'}</h2>
+ <div class="row" style="align-items:flex-end">
+  <label class="f" style="flex:2;min-width:200px">Nom de la grille<input data-k="nom" value="${esc(g.nom)}"></label>
+  <label class="f" style="flex:1;min-width:150px">Activité<input data-k="activite" value="${esc(g.activite)}" placeholder="ex : Badminton"></label></div>
+ <div class="row" style="margin-top:12px;align-items:flex-end">
+  <label class="f">Compétences (lignes)<span class="cnt"><button data-c="i" data-d="-1">−</button><span>${g.items.length}</span><button data-c="i" data-d="1">+</button></span></label>
+  <label class="f">Niveaux (colonnes)<span class="cnt"><button data-c="n" data-d="-1">−</button><span>${g.niveaux.length}</span><button data-c="n" data-d="1">+</button></span></label>
+  <label class="f">Barème<span class="seg" id="mode"><button data-m="pct" class="${pct?'on':''}">% du total</button><button data-m="pts" class="${pct?'':'on'}">Points</button></span></label>
+  <label class="f">Note sur<input type="number" min="0" step="any" data-k="sur" data-n value="${esc(g.sur)}"></label></div>
+ <p class="hint">Total : <b id="tot">${fmt(mx)}</b> pts → note sur <b id="sur">${fmt(num(g.sur)||mx)}</b>. Dans chaque case, écris ce qu'il faut réussir et/ou ajoute une image.</p>
+ <div class="tw" style="margin-top:8px"><table class="ed"><thead><tr><th class="it">Compétences${pct?'<br><span class="mut" style="font-weight:600">et points</span>':''}</th>
+ ${g.niveaux.map((n,j)=>`<th style="${lvVars(n)}"><input class="nm" data-p="niveaux.${j}.nom" value="${esc(n.nom)}" placeholder="Nom du niveau">
+  <div class="hv"><input type="color" data-p="niveaux.${j}.couleur" value="${hexOk(n.couleur)}" title="Couleur">
+  ${pct?`<input type="number" step="any" min="0" max="100" data-p="niveaux.${j}.pct" data-n value="${esc(n.pct)}"> %`:`<input type="number" step="any" min="0" data-col="${j}" value="${esc(n.pts)}"> pts`}</div></th>`).join('')}</tr></thead>
+ <tbody>${g.items.map((it,i)=>`<tr><td class="it"><textarea data-p="items.${i}.nom" rows="2" placeholder="Compétence">${esc(it.nom)}</textarea>${pct?`<div class="cp"><input type="number" step="any" min="0" data-p="items.${i}.pts" data-n value="${esc(it.pts)}"> pts</div>`:''}</td>
+  ${g.niveaux.map((n,j)=>`<td style="${lvVars(n)}"><textarea data-p="items.${i}.ind.${j}" placeholder="Ce qu'il faut réussir (facultatif si image)…">${esc(it.ind[j])}</textarea>${pct?'':`<div class="cp"><input type="number" step="any" min="0" data-p="items.${i}.p.${j}" data-n value="${esc(it.p[j])}"> pts</div>`}
+   <div class="imc">${it.img[j]?`<img class="ci" src="${it.img[j]}" alt=""><button class="btn d sm" data-imgx="${i}.${j}" title="Retirer l'image">✕</button>`:`<label class="btn r sm">🖼 Image<input type="file" accept="image/*" hidden data-img="${i}.${j}"></label>`}</div></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="row" style="margin-top:14px"><button class="btn" id="gSave">✔ Enregistrer la grille</button><button class="btn r" id="gCancel">Annuler</button><span class="msg" id="edMsg"></span></div>`;
+ const recalc=()=>{const m=maxTot(g);$('#tot').textContent=fmt(m);$('#sur').textContent=fmt(num(g.sur)||m)};
+ const set=(path,v)=>{const ks=path.split('.');let o=g;for(let q=0;q<ks.length-1;q++)o=o[ks[q]];o[ks[ks.length-1]]=v};
+ H.querySelectorAll('[data-k]').forEach(x=>x.oninput=x.onchange=()=>{g[x.dataset.k]=x.hasAttribute('data-n')?num(x.value):x.value;recalc()});
+ H.querySelectorAll('[data-p]').forEach(x=>{x.oninput=()=>{set(x.dataset.p,x.hasAttribute('data-n')?num(x.value):x.value);recalc()};if(x.type==='color')x.onchange=()=>{set(x.dataset.p,x.value);renderEditor()}});
+ H.querySelectorAll('[data-col]').forEach(x=>x.onchange=()=>{const j=+x.dataset.col,v=num(x.value);g.niveaux[j].pts=v;g.items.forEach(it=>it.p[j]=v);renderEditor()});
+ H.querySelectorAll('[data-img]').forEach(x=>x.onchange=async()=>{const f=x.files[0];if(!f)return;const[i,j]=x.dataset.img.split('.').map(Number);try{g.items[i].img[j]=await imgReduire(f);renderEditor()}catch(e){$('#edMsg').className='msg ko';$('#edMsg').textContent='✖ Image illisible'}});
+ H.querySelectorAll('[data-imgx]').forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.imgx.split('.').map(Number);g.items[i].img[j]='';renderEditor()});
+ H.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(b.dataset.c==='i')resize(g,g.items.length+d,g.niveaux.length);else resize(g,g.items.length,g.niveaux.length+d);renderEditor()});
+ H.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{g.mode=b.dataset.m;renderEditor()});
+ $('#gCancel').onclick=()=>{draft=null;H.hidden=true};
+ $('#gSave').onclick=()=>{const m=$('#edMsg'),ko=t=>{m.className='msg ko';m.textContent=t};g.nom=g.nom.trim();
+  if(!g.nom)return ko('Donne un nom à ta grille.');if(S.grids.some(x=>x.id!==g.id&&x.nom===g.nom))return ko('Une autre grille porte déjà ce nom.');
+  if(g.niveaux.some(n=>!n.nom.trim()))return ko('Chaque niveau doit avoir un nom.');if(!(maxTot(g)>0))return ko('Le total des points doit être supérieur à 0.');
+  const i=S.grids.findIndex(x=>x.id===g.id),old=i>=0?S.grids[i]:null;if(i>=0)S.grids[i]=g;else S.grids.push(g);S.cur.gid=g.id;
+  if(!save()){if(i>=0)S.grids[i]=old;else S.grids.pop();return ko('Mémoire pleine : retire des images.')}draft=null;H.hidden=true;renderList();msgG('✔ Grille enregistrée',true)}}
+
+/* ───── HISTORIQUE ───── */
+function renderHist(){const H=$('#hBody'),L=mesSaisies(),auj=L.filter(h=>h.date===today());
+ H.innerHTML=`<h2>Mes saisies</h2>
+ <div class="row" style="margin-bottom:10px">${auj.length>1?`<button class="btn b" id="hQRj">▦ QR code de mes ${auj.length} saisies d'aujourd'hui</button>`:''}${ME?'<button class="btn r" id="hXl">⬇ Mes données (.xlsx)</button>':''}</div>
+ ${L.length?L.map(h=>{const r=score(h.g,h.c);return`<div class="gc" style="margin-bottom:10px"><div class="row"><div style="flex:1;min-width:200px"><b>${h.mode==='auto'?'🙋 Auto-évaluation':'👀 Observation de '+esc(nomP(h.cible))}</b><br>
+  <span class="mut">${frD(h.date)} · ${esc(h.g.nom)}${h.mode==='auto'?'':h.cible.classe?' · '+esc(h.cible.classe):''}</span></div><div class="big2">${r.n?fmt(r.note):'–'}<small> / ${fmt(r.sur)}</small></div></div>
+  <div class="bar">${h.g.items.map((_,i)=>{const j=h.c[i];return`<i style="background:${valid(h.g,j)?hexOk(h.g.niveaux[j].couleur):'rgba(255,255,255,.12)'}" title="${esc(h.g.items[i].nom)}${valid(h.g,j)?' : '+esc(h.g.niveaux[j].nom):''}"></i>`}).join('')}</div>
+  ${h.com?`<p class="mut" style="margin:4px 0">« ${esc(h.com)} »</p>`:''}
+  <div class="row"><button class="btn b sm" data-qr="${h.id}">▦ QR code pour le professeur</button><button class="btn d sm" data-del="${h.id}">🗑</button></div></div>`}).join(''):'<p class="mut">Aucune saisie pour l\'instant.</p>'}`;
+ const hq=$('#hQRj');if(hq)hq.onclick=()=>montrerQR(auj);
+ const hx=$('#hXl');if(hx)hx.onclick=async()=>{try{await ELEVE.exporter([APP])}catch(e){toast(e.message)}};
+ H.querySelectorAll('[data-qr]').forEach(b=>b.onclick=()=>montrerQR([S.hist.find(h=>h.id===b.dataset.qr)]));
+ H.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Supprimer cette saisie ?'))return;S.hist=S.hist.filter(h=>h.id!==b.dataset.del);save();
+  /* données de l'élève (fichier .xlsx) : on réécrit ses saisies restantes */
+  if(ME)try{await ELEVE.effacerApp(APP);for(const h of [...mesSaisies()].reverse())await ELEVE.enregistrer(APP,ligne(h))}catch(e){}
+  renderHist()})}
+
+/* ───── Démarrage ───── */
+(async()=>{$('#ver').textContent=typeof APP_VERSION!=='undefined'?'v'+APP_VERSION:'';
+ try{ME=await ELEVE.courant()}catch(e){ME=null}
+ ELEVE.bandeau($('#moi'));
+ document.addEventListener('eleve-change',async()=>{try{ME=await ELEVE.courant()}catch(e){ME=null}renderAll()});
+ if(!S.cur.gid&&S.grids[0])S.cur.gid=S.grids[0].id;if(!S.cur.mode)S.cur.mode='auto';save();renderAll();
+ if(!ME&&!ELEVE.sansIdentification()){ME=await ELEVE.demander();renderAll()}
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+</script>
+<script src="nouveautes.js" defer></script>
+<script src="portail-barre.js" data-pdc="eleve" defer></script>
+<script src="footer.js" data-pdc="eleve" defer></script>
+</body>
+</html>
