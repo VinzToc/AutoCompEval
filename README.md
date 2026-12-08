@@ -1,6 +1,6 @@
 # AutoCompEval – S'auto-évaluer et observer par compétences (MesAppsEPS Élève)
 
-Version élève de [CompEval](https://vinztoc.github.io/CompEval_EPS/). Adresse : https://vinztoc.github.io/AutoCompEval_EPS/
+Version élève de [CompEval](https://vinztoc.github.io/CompEval_EPS/). Adresse : https://vinztoc.github.io/AutoCompEval/
 
 ## Fonctionnement
 1. **Grilles** : l'élève récupère les grilles de son professeur (partagées depuis CompEval, bouton « 📤 Partager ») en scannant le QR code, en ouvrant le lien ou le fichier .json. Une grille déjà reçue est mise à jour si le professeur la repartage. L'élève peut aussi créer ses propres grilles (compétences, niveaux, couleurs, barème, texte et/ou image dans chaque case) et les montrer à un camarade par QR code.
